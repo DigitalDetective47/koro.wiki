@@ -8,12 +8,14 @@ A basic slot that stores the level as an XML document. Its file location is cont
 
 # `BinSlot`
 
-Similar to `BinSlot`, although it applies a binary compression algorithm. The files that these slots generate are indistinguishable from those within the `data` directory of the game. This makes the format ideal for creating hacks, as these can be dragged&hyphen;and&hyphen;dropped over existing levels. Alongside the `serialize` and `deserialize` methods, `BinSlot` also has `compress` and `decompress` which applies only the binary compression algorithm.
+Similar to `XmlSlot`, although it applies a binary compression algorithm. The files that these slots generate are indistinguishable from those within the `data` directory of the game. This makes the format ideal for creating hacks, as these can be dragged&hyphen;and&hyphen;dropped over existing levels. Alongside the `serialize` and `deserialize` methods, `BinSlot` also has `compress` and `decompress` which applies only the binary compression algorithm.
 
 # `SaveSlot`
 
-This slot is contained within a save file's custom levels. It has a `path`, which is the path to the save file (the folder containing `banner.bin`), a `page`, which is one of `EditorPage.ORIGINAL`, `EditorPage.FRIEND`, or `EditorPage.HUDSON`, and an `index`, which is its numeric position from 1 to 20.
+This slot is contained within a save file's custom levels. It has a `path`, which is the path to the save file (the folder containing `banner.bin`), a `page`, which is one of `EditorPage.ORIGINAL`, `EditorPage.FRIEND`, or `EditorPage.HUDSON`, and an `index`, which is its numeric position from 1 to 20. Hudson 01-05 read from disc when played, so writes to these slots have no effect. Instantiating one of these slots will cause a warning.
 
 ## `get_slots`
+
+_This method is deprecated since 2.0.3_
 
 Calling this method on a save file yields a structure containing all of its slots.
